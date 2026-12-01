@@ -10,9 +10,8 @@ typedef struct Stack{
     Node * head;
 }Stack;
 
-void push(Stack *stack, int value);
-int pop(Stack *stack);
-int peek(Stack *stack);
+int push(Stack *stack, int value);
+int pop(Stack *stack, int *value);
 int isEmpty(Stack *stack);
 int getElement(Stack *stack, int index);
 void deleteStack(Stack *stack);
