@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "stack.h"
+#include "direct_insertion_sort.h"
 
 int direct_insertion_sort(Stack *stack){
     Stack temp;
