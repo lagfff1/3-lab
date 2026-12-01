@@ -1,28 +1,31 @@
 #include "stack.h"
 #include <stdlib.h>
 
-void push(Stack *stack, int x){
+int push(Stack *stack, int x){\
+    if (stack == NULL){
+        return 0;
+    }
+
     Node * p = malloc(sizeof(Node));
     if (p == NULL){
-        return;
+        return 0;
     }
+
     p->next = stack->head;
     p->data = x;
     stack->head = p;
+    return 1;
 }
 
-int pop(Stack *stack){
+int pop(Stack *stack, int *val){
     if (stack->head == NULL){
         return 0;
     }
     Node * p = stack->head;
     stack->head = p->next;
+    *val = p->data; 
     free(p);
     return 1;
-}
-
-int peek(Stack *stack){
-    return stack->head->data;
 }
 
 int isEmpty(Stack *stack){
@@ -33,20 +36,30 @@ int isEmpty(Stack *stack){
 }
 
 void deleteStack(Stack *stack){
+    int val;
     while (stack->head != NULL){
-        pop(stack);
+        pop(stack, &val);
     }
 }
 
 int size(Stack *stack){
-    if (stack->head == NULL){
-        return 0;
-    }
+    Stack temp;
+    temp.head = NULL;
 
+    int val;
     int count = 0;
-    for (Node * p = stack->head; p != NULL; p = p->next){
+
+    while (!isEmpty(stack)){
+        pop(stack, &val);
+        push(&temp, val);
         count++;
     }
+
+    while (!isEmpty(&temp)){
+        pop(&temp, &val);
+        push(stack, val);
+    }
+
     return count;
 }
 
@@ -55,16 +68,21 @@ int getElement(Stack *stack, int i){
     Stack temp;
     temp.head = NULL;
 
+    int val;
     for (int j = 0; j < i; j++ ){
-        push(&temp, p->data);
-        pop(stack);
+        pop(stack, &val);
+        if (!push(&temp, val)){
+            return 0;
+        }
         p = stack->head;
     }
     
     int ans = p->data;
     for (int j = 0; j < i; j++){
-        push(stack, temp.head->data);
-        pop(&temp);
+        if (!push(stack, temp.head->data)){
+            return 0;
+        }
+        pop(&temp, &val);
     }
 
     return ans;
