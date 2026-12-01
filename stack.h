@@ -11,10 +11,11 @@ typedef struct Stack{
 }Stack;
 
 void push(Stack *stack, int value);
-int pop(Stack *stack, int *value);
-int peek(Stack *stack, int *value);
+int pop(Stack *stack);
+int peek(Stack *stack);
 int isEmpty(Stack *stack);
-int getElement(Stack *stack, int index, int *value);
+int getElement(Stack *stack, int index);
 void deleteStack(Stack *stack);
+int size(Stack *stack);
 
 #endif
