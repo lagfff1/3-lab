@@ -15,6 +15,6 @@ int pop(Stack *stack, int *value);
 int isEmpty(Stack *stack);
 int getElement(Stack *stack, int index);
 void deleteStack(Stack *stack);
-int size(Stack *stack);
+int size(Stack *stack, int *len);
 
 #endif
