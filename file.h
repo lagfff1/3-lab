@@ -6,6 +6,6 @@
 
 int file_read_results(const char *filename, Stack *original, Stack *sorted);
 int file_write_results(const char *filename, Stack *original);
-int append_file_results(const char *filename, Stack *sorted);
+int file_append_results(const char *filename, Stack *sorted);
 
 #endif

@@ -179,14 +179,17 @@ int file_write_results(const char *filename, Stack * original){
     return 1;
 }
 
-int append_file_results(const char * filename, Stack *sorted){
+int file_append_results(const char * filename, Stack *sorted){
     if (sorted == NULL){
         return 0;
     }
-    
+
     FILE *file = fopen(filename, "a");
     Stack temp_sorted;
     temp_sorted.head = NULL;
+
+    Stack copy;
+    copy.head = NULL;
 
     int val;
 
@@ -203,20 +206,27 @@ int append_file_results(const char * filename, Stack *sorted){
         }
     }
 
+
     while (!isEmpty(&temp_sorted)){
         pop(&temp_sorted, &val);
-        if (!push(sorted, val)){
+        if (!push(sorted, val) || !push(&copy, val)){
             fclose(file);
             deleteStack(&temp_sorted);
-            return 0;
-        }
-
-        if (fprintf(file, "%d ", val) < 0){
-            fclose(file);
-            deleteStack(&temp_sorted);
+            deleteStack(&copy);
             return 0;
         }
     }
+
+    while (!isEmpty(&copy)){
+        pop(&copy, &val);
+        if (fprintf(file, "%d ", val) < 0){
+            fclose(file);
+            deleteStack(&temp_sorted);
+            deleteStack(&copy);
+            return 0;
+        }
+    }
+
 
     if (fclose(file) == EOF){
         return 0;
