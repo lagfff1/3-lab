@@ -49,6 +49,7 @@ int main(int argc,char * argv[]){
     }
 
     while (1){
+        printf("\n\n");
         printf("введите последовательность:");
 
         int ch1 = fgetc(stdin);
@@ -85,9 +86,11 @@ int main(int argc,char * argv[]){
                 return 0;
             }
 
-            if (answerResult != 2 || endCheck != '\n') {
-                scanf("%*[^\n]");
-                getchar();
+            if (answerResult != 2 || endCheck != '\n' || endChoice != 1){
+                if (endCheck != '\n'){
+                    scanf("%*[^\n]");
+                    getchar();
+                }
                 continue;
             }
         }
@@ -117,8 +120,10 @@ int main(int argc,char * argv[]){
                 }
 
                 if (answerResult != 2 || endCheck != '\n' || endChoice != 1) {
-                    scanf("%*[^\n]");
-                    getchar();
+                    if (endCheck != '\n'){
+                        scanf("%*[^\n]");
+                        getchar();
+                    }
 
                     continue_program = 1;
                     push_last = 0;
@@ -167,8 +172,10 @@ int main(int argc,char * argv[]){
                     }
 
                     if (answerResult != 2 || endCheck != '\n' || endChoice != 1) {
-                        scanf("%*[^\n]");
-                        getchar();
+                        if (endCheck != '\n'){
+                            scanf("%*[^\n]");
+                            getchar();
+                        }
 
                         continue_program = 1;
                         push_last = 0;
@@ -276,8 +283,10 @@ int main(int argc,char * argv[]){
         }
 
         if (answerResult != 2 || endCheck != '\n' || endChoice != 1) {
-            scanf("%*[^\n]");
-            getchar();
+            if (endCheck != '\n'){
+                scanf("%*[^\n]");
+                getchar();
+            }
         }
     }
 }
