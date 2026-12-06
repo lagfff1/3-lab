@@ -116,7 +116,7 @@ int file_read_results(const char *filename, Stack * original, Stack *sorted){
     return 1;
 }
 
-int file_write_results(const char *filename, Stack * original, Stack * sorted){
+int file_write_results(const char *filename, Stack * original){
     FILE *file = fopen(filename, "w");
     if (file == NULL){
         return 0;
@@ -125,43 +125,32 @@ int file_write_results(const char *filename, Stack * original, Stack * sorted){
     Stack temp_original;
     temp_original.head = NULL;
 
-    Stack temp_sorted;
-    temp_sorted.head = NULL;
-
     Stack temp_original2;
     temp_original2.head = NULL;
 
-    Stack temp_sorted2;
-    temp_sorted2.head = NULL;
-
-
     int val1; 
-    int val2;
 
     while (!isEmpty(original)){
         pop(original, &val1);
-        pop(sorted, &val2);
 
-        if (!push(&temp_original, val1) || !push(&temp_sorted, val2) || !push(&temp_original2, val1) || !push(&temp_sorted2, val2)){
+        if (!push(&temp_original, val1) || !push(&temp_original2, val1)){
             fclose(file);
             deleteStack(&temp_original);
-            deleteStack(&temp_sorted);
             deleteStack(&temp_original2);
-            deleteStack(&temp_sorted2);
             return 0;
         }
     }
 
     while (!isEmpty(&temp_original2)){
         pop(&temp_original2, &val1);
-        pop(&temp_sorted2, &val2);
 
-        if (!push(original, val1) || !push(sorted, val2)){
+
+        if (!push(original, val1)){
             fclose(file);
             deleteStack(&temp_original);
-            deleteStack(&temp_sorted);
+
             deleteStack(&temp_original2);
-            deleteStack(&temp_sorted2);
+
             return 0;
         }
     }
@@ -171,7 +160,7 @@ int file_write_results(const char *filename, Stack * original, Stack * sorted){
         if (fprintf(file, "%d ", val1) < 0){
             fclose(file);
             deleteStack(&temp_original);
-            deleteStack(&temp_sorted);
+
             return 0;
         }
     }
@@ -179,15 +168,51 @@ int file_write_results(const char *filename, Stack * original, Stack * sorted){
     if (fprintf(file, "\n! ") < 0){
         fclose(file);
         deleteStack(&temp_original);
-        deleteStack(&temp_sorted);
+
         return 0;
     }
 
-    while (!isEmpty(&temp_sorted)){
-        pop(&temp_sorted, &val2);
-        if (fprintf(file, "%d ", val2) < 0){
+    if (fclose(file) == EOF){
+        return 0;
+    }
+
+    return 1;
+}
+
+int append_file_results(const char * filename, Stack *sorted){
+    if (sorted == NULL){
+        return 0;
+    }
+    
+    FILE *file = fopen(filename, "a");
+    Stack temp_sorted;
+    temp_sorted.head = NULL;
+
+    int val;
+
+    if (file == NULL){
+        return 0;
+    }
+
+    while (!isEmpty(sorted)){
+        pop(sorted, &val);
+        if (!push(&temp_sorted, val)){
             fclose(file);
-            deleteStack(&temp_original);
+            deleteStack(&temp_sorted);
+            return 0;
+        }
+    }
+
+    while (!isEmpty(&temp_sorted)){
+        pop(&temp_sorted, &val);
+        if (!push(sorted, val)){
+            fclose(file);
+            deleteStack(&temp_sorted);
+            return 0;
+        }
+
+        if (fprintf(file, "%d ", val) < 0){
+            fclose(file);
             deleteStack(&temp_sorted);
             return 0;
         }
@@ -196,6 +221,5 @@ int file_write_results(const char *filename, Stack * original, Stack * sorted){
     if (fclose(file) == EOF){
         return 0;
     }
-
     return 1;
 }
