@@ -3,11 +3,19 @@
 #include "merge_sort.h"
 
 Stack merge_sort(Stack *stack){
-    int len;
-    size(stack, &len);
-    if (len == 1 || len == 0){
+
+    if (isEmpty(stack)) {
         return *stack;
     }
+
+    int check_len;
+    pop(stack, &check_len);
+    if (isEmpty(stack)){
+        push(stack, check_len);
+        return *stack;
+    }
+    
+    push(stack, check_len);
 
     Stack temp1;
     temp1.head = NULL;
@@ -16,15 +24,18 @@ Stack merge_sort(Stack *stack){
     temp2.head = NULL;
 
     int value;
+    int count = 0;
 
-    for (int i = 0; i < len / 2 + len % 2; i++){
-        pop(stack, &value);
-        push(&temp1, value);
-    }
-
-    for (int i = len / 2 + len % 2; i < len; i++){
-        pop(stack, &value);
-        push(&temp2, value);
+    while (!isEmpty(stack)){
+        if (count % 2 == 0){
+            pop(stack, &value);
+            push(&temp1, value);
+        }
+        else{
+            pop(stack, &value);
+            push(&temp2, value);
+        }
+        count++;
     }
     
     Stack a = merge_sort(&temp1);

@@ -42,31 +42,6 @@ void deleteStack(Stack *stack){
     }
 }
 
-int size(Stack *stack,int *len){
-    if (stack == NULL){
-        return 0;
-    }
-    Stack temp;
-    temp.head = NULL;
-
-    int val;
-    int count = 0;
-
-    while (!isEmpty(stack)){
-        pop(stack, &val);
-        push(&temp, val);
-        count++;
-    }
-    *len = count;
-
-    while (!isEmpty(&temp)){
-        pop(&temp, &val);
-        push(stack, val);
-    }
-
-    return 1;
-}
-
 int getElement(Stack *stack, int i){
     Node * p = stack->head;
     Stack temp;

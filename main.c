@@ -155,7 +155,7 @@ int main(int argc,char * argv[]){
 
                 int digit = ch2 - '0';
                 if (val > (INT_MAX - digit) / 10){
-                    printf("ошибка переполнения");
+                    printf("ошибка переполнения\n");
                     printf("введите 1 чтобы закончить выолнение программы или любой другой символ для выполнения программы:");
                     int answerResult;
                     int endChoice;
