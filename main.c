@@ -9,37 +9,40 @@
 
 
 int main(int argc,char * argv[]){
-    if (argc == 3){
-        if (strcmp(argv[1], "--file") == 0){
-            Stack original;
-            Stack sorted;
-            original.head = NULL;
-            sorted.head = NULL;
-            int val;
 
-            if (!file_read_results(argv[2], &original, &sorted)){
-                printf("файл не удалось прочитать\n");
-            }
+    int flag = 0;
 
-            else{
-                while (!isEmpty(&original)){
-                    pop(&original, &val);
-                    printf("%d ", val);
-                }
+    for (int i = 0; i < argc - 1; i++){
+        if (strcmp(argv[i], "--file") == 0){
+            flag = 1;
+            break;
+        }
+    }
 
-                printf("\n");
+    if (flag == 1){
+        Stack original;
+        Stack sorted;
+        original.head = NULL;
+        sorted.head = NULL;
+        int val;
 
-                while (!isEmpty(&sorted)){
-                    pop(&sorted, &val);
-                    printf("%d ", val);
-                }
-                printf("\n");
-            }
+        if (!file_read_results("test.txt", &original, &sorted)){
+            printf("файл не удалось прочитать\n");
         }
 
         else{
-            printf("неправильный ввод\n");
-            return 0;
+            while (!isEmpty(&original)){
+                pop(&original, &val);
+                printf("%d ", val);
+            }
+
+            printf("\n");
+
+            while (!isEmpty(&sorted)){
+                pop(&sorted, &val);
+                printf("%d ", val);
+            }
+            printf("\n");
         }
     }
 

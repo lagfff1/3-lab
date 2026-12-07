@@ -24,18 +24,17 @@ Stack merge_sort(Stack *stack){
     temp2.head = NULL;
 
     int value;
-    int count = 0;
 
     while (!isEmpty(stack)){
-        if (count % 2 == 0){
-            pop(stack, &value);
-            push(&temp1, value);
+        pop(stack, &value);
+        push(&temp1, value);
+
+        if (isEmpty(stack)){
+            break;
         }
-        else{
-            pop(stack, &value);
-            push(&temp2, value);
-        }
-        count++;
+        
+        pop(stack, &value);
+        push(&temp2, value);
     }
     
     Stack a = merge_sort(&temp1);
