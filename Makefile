@@ -1,5 +1,5 @@
 
-.PHONY: all clean
+.PHONY: all clean run
 
 all: program.exe
 

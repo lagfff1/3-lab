@@ -6,7 +6,7 @@ int push(Stack *stack, int x){\
         return 0;
     }
 
-    Node * p = malloc(sizeof(Node));
+    Node * p = (Node *)malloc(sizeof(Node));
     if (p == NULL){
         return 0;
     }

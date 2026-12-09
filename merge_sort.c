@@ -10,12 +10,11 @@ Stack merge_sort(Stack *stack){
 
     int check_len;
     pop(stack, &check_len);
+
     if (isEmpty(stack)){
         push(stack, check_len);
         return *stack;
     }
-    
-    push(stack, check_len);
 
     Stack temp1;
     temp1.head = NULL;
@@ -23,18 +22,20 @@ Stack merge_sort(Stack *stack){
     Stack temp2;
     temp2.head = NULL;
 
+    push(&temp1, check_len);
+
     int value;
 
     while (!isEmpty(stack)){
         pop(stack, &value);
-        push(&temp1, value);
+        push(&temp2, value);
 
         if (isEmpty(stack)){
             break;
         }
         
         pop(stack, &value);
-        push(&temp2, value);
+        push(&temp1, value);
     }
     
     Stack a = merge_sort(&temp1);
@@ -47,7 +48,7 @@ Stack merge_sort(Stack *stack){
     pop(&a, &val1);
     pop(&b, &val2);
     
-    if (isEmpty(&a) && isEmpty(&b)){
+     if (isEmpty(&a) && isEmpty(&b)){
         if (val1 >= val2){
             push(&temp, val2);
             push(&temp, val1);
