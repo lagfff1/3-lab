@@ -1,5 +1,5 @@
 
-.PHONY: all clean run
+.PHONY: all clean
 
 all: program.exe
 
@@ -22,4 +22,4 @@ program.exe: main.o stack.o file.o merge_sort.o direct_insertion_sort.o
 	gcc -o program.exe main.o stack.o file.o merge_sort.o direct_insertion_sort.o
 
 clean:
-	del /Q *.o program.exe 2>NUL
+	del *.o program.exe

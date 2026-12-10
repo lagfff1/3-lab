@@ -267,8 +267,8 @@ int main(int argc,char * argv[]){
 
         printf("\n");
 
-        printf("время выполнения сортировки прямым включением = %.5lf\n", time_direct_insertion);
-        printf("время выполнения сортировки слиянием = %.5lf\n", time_merge);
+        printf("время выполнения сортировки прямым включением = %.7lf\n", time_direct_insertion);
+        printf("время выполнения сортировки слиянием = %.7lf\n", time_merge);
 
         printf("введите 1 чтобы закончить выолнение программы или любой другой символ для выполнения программы:");
         int answerResult;
